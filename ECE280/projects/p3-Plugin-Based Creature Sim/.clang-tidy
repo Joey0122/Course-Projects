@@ -1,0 +1,11 @@
+---
+Checks: 'clang-diagnostic-*,clang-analyzer-*,-clang-analyzer-security*,misc-*,-misc-include-cleaner,-misc-no-recursion,performance-*,readability-*,bugprone-*,-bugprone-easily-swappable-parameters,cppcoreguidelines-*,-cppcoreguidelines-avoid-c-arrays,-cppcoreguidelines-avoid-non-const-global-variables,-cppcoreguidelines-non-private-member-variables-in-classes,-cppcoreguidelines-owning-memory,-cppcoreguidelines-pro-bounds-constant-array-index,-cppcoreguidelines-pro-bounds-pointer-arithmetic,-misc-non-private-member-variables-in-classes,google-global-names-in-headers,portability-*,codequality-no-header-guard,codequality-no-public-member-variables'
+WarningsAsErrors: '*'
+CheckOptions:
+  - key:             readability-function-size.LineThreshold
+    value:           '150'
+  - key:             readability-identifier-length.MinimumParameterNameLength
+    value:           '2'
+  - key:             readability-identifier-length.MinimumLoopCounterNameLength
+    value:           '1'
+...

@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VE280-26SP Homework 5</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f3ea;
+        --panel: #fffdf8;
+        --text: #1f1d19;
+        --muted: #6e665a;
+        --line: #ddd2bf;
+        --accent: #7a3f0e;
+        --code-bg: #f3ede1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: linear-gradient(180deg, #f0eadc 0%, var(--bg) 35%, #efe5d3 100%);
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      main {
+        width: min(980px, calc(100vw - 32px));
+        margin: 32px auto 48px;
+        padding: 40px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: 0 18px 50px rgba(61, 43, 20, 0.08);
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        margin: 0 0 16px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        letter-spacing: 0.01em;
+      }
+
+      h2 {
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        font-size: 1.7rem;
+      }
+
+      h3 {
+        margin-top: 28px;
+        font-size: 1.3rem;
+      }
+
+      p,
+      ul,
+      ol,
+      pre,
+      table,
+      blockquote {
+        margin: 0 0 18px;
+      }
+
+      ul,
+      ol {
+        padding-left: 24px;
+      }
+
+      li + li {
+        margin-top: 10px;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 0.95em;
+        background: var(--code-bg);
+        padding: 0.1em 0.35em;
+        border-radius: 6px;
+      }
+
+      pre {
+        overflow-x: auto;
+        position: relative;
+        padding: 44px 18px 16px;
+        background: var(--code-bg);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+
+      pre code {
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 10px 12px;
+        text-align: left;
+        border: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      th {
+        background: #f1e7d4;
+      }
+
+      blockquote {
+        padding: 12px 16px;
+        border-left: 4px solid #d8b78a;
+        background: #fcf7ee;
+        color: #5a4f42;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      strong {
+        color: #241c12;
+      }
+
+      .copy-button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 253, 248, 0.95);
+        color: var(--muted);
+        font: 600 0.78rem/1.1 Georgia, "Times New Roman", serif;
+        cursor: pointer;
+      }
+
+      .copy-button:hover {
+        color: var(--accent);
+        border-color: #c9b69b;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>VE280-26SP Homework 5</h1>
+
+      <h2>Background</h2>
+      <p class="lead">
+        Recall the <code>bookInventory</code> class from homework 4, which managed a fixed-size array of books.
+        In this homework, you will extend it by switching to <strong>dynamic memory allocation</strong> and
+        introducing <strong>representation invariants</strong> - formally stated conditions that must hold at all
+        times for the class to behave correctly. You will also implement a <code>repOK()</code> method that
+        verifies whether all invariants hold.
+      </p>
+
+      <h2>Description</h2>
+      <p>
+        This homework modifies the <code>bookInventory</code> class from homework 4. The <code>library</code>
+        class is removed; <code>bookInventory</code> is directly responsible for all book management.
+      </p>
+      <p>The key changes relative to homework 4 are:</p>
+      <ul>
+        <li>The <code>library</code> class is removed.</li>
+        <li>The <code>isAvailable</code> field is removed from <code>Book</code>.</li>
+        <li>
+          The <code>books</code> member is changed from a fixed-size array (<code>Book books[MAX_BOOKS]</code>)
+          to a dynamically allocated array (<code>Book *books</code>).
+        </li>
+        <li>
+          Two new members are added to <code>bookInventory</code>:
+          <ul>
+            <li><code>bool empty</code> - indicates whether the inventory is empty.</li>
+            <li><code>unsigned int size</code> - stores the capacity of the <code>books</code> array.</li>
+          </ul>
+        </li>
+      </ul>
+      <p>The following objects are predefined in <code>h5.h</code>:</p>
+
+      <p><strong><code>MAX_BOOKS</code></strong> - Maximum allowed capacity of the <code>books</code> array, set to <code>20</code>:</p>
+      <pre><code class="language-cpp">const int MAX_BOOKS = 20;</code></pre>
+
+      <p><strong><code>Book</code> struct</strong> with its constructors (note: <code>isAvailable</code> has been removed):</p>
+      <pre><code class="language-cpp">struct Book {
+  std::string title;
+  std::string author;
+
+  // Default constructor
+  Book() = default;
+  // Constructor with parameters
+  Book(const std::string &title, const std::string &author)
+      : title(title), author(author) {}
+};</code></pre>
+
+      <p><strong><code>Exception</code> class</strong> for error messages:</p>
+      <pre><code class="language-cpp">class Exception {
+  std::string message;
+
+ public:
+  explicit Exception(const std::string &message) : message(message) {}
+  const std::string &what() const { return message; }
+};</code></pre>
+
+      <blockquote>
+        <strong>Note:</strong> You should throw an <code>Exception</code> object when an error occurs, along with
+        the corresponding error message string.
+      </blockquote>
+
+      <p>
+        The following <strong>protected</strong> members are declared in <code>h5.h</code>:
+      </p>
+      <pre><code class="language-cpp">Book *books;           // dynamically allocated array of books
+unsigned int numBooks; // number of books currently in the inventory
+bool empty;            // true if and only if the inventory is empty
+unsigned int size;     // capacity of the books array</code></pre>
+
+      <p>
+        The following <strong>public</strong> methods are already implemented inline in <code>h5.h</code> and do
+        <strong>not</strong> need to be implemented in <code>h5.cpp</code>:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>int getNumBooks() const</code></td>
+            <td>Returns <code>numBooks</code>.</td>
+          </tr>
+          <tr>
+            <td><code>bool isEmpty() const</code></td>
+            <td>Returns <code>empty</code>.</td>
+          </tr>
+          <tr>
+            <td><code>unsigned int getSize() const</code></td>
+            <td>Returns <code>size</code>.</td>
+          </tr>
+          <tr>
+            <td><code>void setNumBooks(unsigned int n)</code></td>
+            <td>Force-sets <code>numBooks</code> to <code>n</code>.</td>
+          </tr>
+          <tr>
+            <td><code>void setEmpty(bool e)</code></td>
+            <td>Force-sets <code>empty</code> to <code>e</code>.</td>
+          </tr>
+          <tr>
+            <td><code>void setBook(const Book &amp;book, int ID)</code></td>
+            <td>
+              Force-sets <code>books[ID - 1]</code> to <code>book</code>. It is guaranteed that <code>ID</code> is
+              valid when called.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <strong>Note:</strong> <code>setNumBooks</code>, <code>setEmpty</code>, and <code>setBook</code> are
+        <strong>force-modifiers</strong> - they bypass normal validation and may intentionally violate the
+        representation invariants. Your <code>repOK()</code> must be able to detect any resulting violations.
+      </blockquote>
+
+      <p>
+        The following invariants must hold at all times for a correctly constructed and maintained
+        <code>bookInventory</code> object. <code>repOK()</code> must return <code>false</code> if any of them is
+        violated:
+      </p>
+      <ol>
+        <li><code>size &gt;= 1</code> and <code>size &lt;= MAX_BOOKS</code>.</li>
+        <li><code>numBooks &lt;= size</code>.</li>
+        <li><code>empty == (numBooks == 0)</code>.</li>
+        <li>
+          For all <code>i</code> in <code>[numBooks, size)</code>: <code>books[i]</code> is a default-constructed
+          <code>Book</code> (i.e., <code>title == ""</code> and <code>author == ""</code>).
+        </li>
+        <li>
+          There are no default-constructed <code>Book</code> objects in <code>[0, numBooks)</code> - the books are
+          <em>tightly packed</em> starting from index <code>0</code> with no empty slots between them.
+        </li>
+      </ol>
+
+      <blockquote>
+        <strong>Note:</strong> The invariants above are a minimum set. You should consider additional invariants
+        implied by the design - they may be tested in hidden cases.
+      </blockquote>
+
+      <h2>Methods to Implement</h2>
+      <p>Implement the following methods in <code>h5.cpp</code>.</p>
+
+      <h3>Default constructor <code>bookInventory()</code></h3>
+      <ul>
+        <li>
+          <strong>Effects:</strong> Dynamically allocates a <code>books</code> array of capacity
+          <code>MAX_BOOKS</code>. Initializes <code>numBooks</code> to <code>0</code>, <code>size</code> to
+          <code>MAX_BOOKS</code>, and <code>empty</code> to <code>true</code>. Fills all slots with
+          default-constructed <code>Book</code> objects.
+        </li>
+      </ul>
+
+      <h3>Overloaded constructor <code>bookInventory(int maxBooks)</code></h3>
+      <ul>
+        <li>
+          <strong>Effects:</strong> Dynamically allocates a <code>books</code> array of capacity
+          <code>maxBooks</code>. Initializes <code>numBooks</code> to <code>0</code>, <code>size</code> to
+          <code>maxBooks</code>, and <code>empty</code> to <code>true</code>. Fills all slots with
+          default-constructed <code>Book</code> objects.
+        </li>
+        <li>
+          <strong>Throws:</strong> <code>Exception</code> with message <code>"Invalid size"</code> if
+          <code>maxBooks &lt; 1</code> or <code>maxBooks &gt; MAX_BOOKS</code>.
+        </li>
+      </ul>
+
+      <h3>Destructor <code>~bookInventory()</code></h3>
+      <ul>
+        <li><strong>Effects:</strong> Deallocates the dynamically allocated <code>books</code> array.</li>
+      </ul>
+
+      <h3><code>void addBook(const Book &amp;book)</code></h3>
+      <ul>
+        <li>
+          <strong>Effects:</strong> Appends <code>book</code> to the next available slot and updates
+          <code>numBooks</code> and <code>empty</code> accordingly.
+        </li>
+        <li>
+          <strong>Throws:</strong> <code>Exception</code> with message <code>"The inventory is full."</code> if
+          <code>numBooks == size</code>.
+        </li>
+      </ul>
+
+      <h3><code>void removeBook(int ID)</code></h3>
+      <ul>
+        <li>
+          <strong>Effects:</strong> Removes the book at the given ID, shifts all subsequent books one position to
+          the left, resets the vacated last slot to a default-constructed <code>Book</code>, and decrements
+          <code>numBooks</code>. Updates <code>empty</code> accordingly.
+        </li>
+        <li>
+          <strong>Throws:</strong> <code>Exception</code> with message <code>"Invalid book ID."</code> if
+          <code>ID &lt; 1</code> or <code>ID &gt; numBooks</code>.
+        </li>
+      </ul>
+
+      <h3><code>void printInventory() const</code></h3>
+      <ul>
+        <li>
+          <strong>Effects:</strong> Prints the details of all books in the inventory. Note that
+          <code>Status</code> is omitted since <code>isAvailable</code> has been removed from <code>Book</code>.
+        </li>
+        <li>
+          <strong>Throws:</strong> <code>Exception</code> with message <code>"The inventory is empty."</code> if
+          the inventory is empty.
+        </li>
+        <li>
+          <strong>Output format:</strong>
+          <pre><code>Book ID: &lt;ID&gt;
+Title: &lt;title&gt;
+Author: &lt;author&gt;</code></pre>
+        </li>
+      </ul>
+
+      <h3><code>bool repOK()</code></h3>
+      <ul>
+        <li><strong>Effects:</strong> Checks all representation invariants listed above.</li>
+        <li><strong>Returns:</strong> <code>true</code> if all invariants hold, <code>false</code> otherwise.</li>
+      </ul>
+
+      <h2>Input Format</h2>
+      <p>
+        You are required to write a <code>main.cpp</code> that reads a sequence of commands from standard input,
+        calls the corresponding methods on a <code>bookInventory</code> object, catches any thrown
+        <code>Exception</code>, prints its message followed by a newline, and continues processing. The program
+        should process commands until EOF.
+      </p>
+      <p>
+        The <strong>first command</strong> is always <code>INIT</code> or <code>INIT &lt;n&gt;</code>, which
+        constructs the inventory:
+      </p>
+      <ul>
+        <li><code>INIT</code> - constructs using the default constructor (<code>size = MAX_BOOKS = 20</code>).</li>
+        <li>
+          <code>INIT &lt;n&gt;</code> - constructs using the overloaded constructor (<code>size = n</code>). If
+          construction throws an <code>Exception</code>, print the error message; no further commands will follow
+          in this case.
+        </li>
+      </ul>
+
+      <p>Subsequent commands are as follows:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Command</th>
+            <th>Format</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ADD</code></td>
+            <td>Line 1: <code>ADD</code><br>Line 2: title<br>Line 3: author</td>
+            <td>Add a book to the inventory</td>
+          </tr>
+          <tr>
+            <td><code>REMOVE &lt;ID&gt;</code></td>
+            <td>Single line</td>
+            <td>Remove the book with the given ID</td>
+          </tr>
+          <tr>
+            <td><code>PRINT</code></td>
+            <td>Single line</td>
+            <td>Print the full inventory</td>
+          </tr>
+          <tr>
+            <td><code>REPOK</code></td>
+            <td>Single line</td>
+            <td>Print <code>true</code> if all invariants hold, <code>false</code> otherwise</td>
+          </tr>
+          <tr>
+            <td><code>GET_NUM</code></td>
+            <td>Single line</td>
+            <td>Print the number of books in the inventory</td>
+          </tr>
+          <tr>
+            <td><code>IS_EMPTY</code></td>
+            <td>Single line</td>
+            <td>Print <code>true</code> if the inventory is empty, <code>false</code> otherwise</td>
+          </tr>
+          <tr>
+            <td><code>GET_SIZE</code></td>
+            <td>Single line</td>
+            <td>Print the capacity of the <code>books</code> array</td>
+          </tr>
+          <tr>
+            <td><code>SET_NUM &lt;n&gt;</code></td>
+            <td>Single line</td>
+            <td>Force-set <code>numBooks</code> to <code>n</code></td>
+          </tr>
+          <tr>
+            <td><code>SET_EMPTY &lt;0|1&gt;</code></td>
+            <td>Single line</td>
+            <td>Force-set <code>empty</code> to <code>false</code> (0) or <code>true</code> (1)</td>
+          </tr>
+          <tr>
+            <td><code>SET_BOOK &lt;ID&gt;</code></td>
+            <td>Line 1: <code>SET_BOOK &lt;ID&gt;</code><br>Line 2: title<br>Line 3: author</td>
+            <td>Force-set the book at the given ID</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <blockquote>
+        <strong>Note:</strong> Titles may contain spaces and occupy exactly one full line.
+        <code>SET_BOOK</code> is guaranteed to be called with a valid <code>ID</code> (the grader will not call it
+        out of bounds).
+      </blockquote>
+
+      <h2>Sample Input</h2>
+      <pre><code>INIT 3
+ADD
+Book A
+Author A
+GET_SIZE
+GET_NUM
+IS_EMPTY
+REPOK
+PRINT
+REMOVE 1
+SET_BOOK 1
+Book B
+Author B
+SET_NUM 1
+SET_EMPTY 0
+REPOK
+SET_EMPTY 1
+REPOK</code></pre>
+
+      <h2>Sample Output</h2>
+      <pre><code>3
+1
+false
+true
+Book ID: 1
+Title: Book A
+Author: Author A
+true
+false</code></pre>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li>
+          The declarations of the classes and methods are provided in <code>h5.h</code>. <strong>Do not modify
+          <code>h5.h</code>.</strong>
+        </li>
+        <li>
+          Implement all methods listed in the <strong>Methods to Implement</strong> section in
+          <code>h5.cpp</code>, and write the driver program in <code>main.cpp</code>. You need to write both files
+          from scratch.
+        </li>
+        <li>
+          Methods already defined inline in <code>h5.h</code> (e.g., <code>getNumBooks()</code>,
+          <code>isEmpty()</code>, <code>getSize()</code>, <code>setNumBooks()</code>, <code>setEmpty()</code>,
+          <code>setBook()</code>) do not need to be re-implemented in <code>h5.cpp</code>.
+        </li>
+        <li>
+          <code>repOK()</code> must detect invariant violations introduced by the force-modifiers
+          (<code>setNumBooks</code>, <code>setEmpty</code>, <code>setBook</code>).
+        </li>
+        <li>
+          You may base your implementation on homework 4, but you must update all methods to correctly maintain
+          the new invariants (<code>empty</code>, <code>size</code>) and handle dynamic memory.
+        </li>
+        <li>Error messages must match exactly. Any typo or formatting error will be treated as a failed test case.</li>
+        <li>Any memory errors will be treated as a failed test case.</li>
+      </ul>
+
+      <h2>Submission</h2>
+      <p>
+        Put your <code>h5.cpp</code> and <code>main.cpp</code> directly in your personal repository as
+        <code>h5/h5.cpp</code> and <code>h5/main.cpp</code>, push and release. The scope of the commit message
+        should be <code>h5</code>, and both the release tag and release name should be <code>h5</code>.
+      </p>
+      <p>JOJ will open between <strong>2026-04-09 00:05:00+08:00</strong> and <strong>2026-04-17 00:05:00+08:00</strong>.</p>
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const fallbackCopy = (text) => {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          textarea.remove();
+        };
+
+        document.querySelectorAll("pre").forEach((pre) => {
+          const code = pre.querySelector("code");
+          if (!code) return;
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "copy-button";
+          button.textContent = "Copy";
+
+          button.addEventListener("click", async () => {
+            const text = code.innerText;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                fallbackCopy(text);
+              }
+              const oldText = button.textContent;
+              button.textContent = "Copied";
+              window.setTimeout(() => {
+                button.textContent = oldText;
+              }, 1200);
+            } catch (error) {
+              fallbackCopy(text);
+              const oldText = button.textContent;
+              button.textContent = "Copied";
+              window.setTimeout(() => {
+                button.textContent = oldText;
+              }, 1200);
+            }
+          });
+
+          pre.appendChild(button);
+        });
+      });
+    </script>
+  </body>
+</html>

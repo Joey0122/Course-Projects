@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>VE280-26SP Project 5</title>
+  <style>
+
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+white-space: pre-wrap;
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">VE280-26SP Project 5</h1>
+</header>
+<h1 id="ve280-26sp-project-5">VE280-26SP Project 5</h1>
+<p>This project will give you experience in applying dynamic memory
+management, implementing a template container class (the double-ended,
+doubly-linked list, or Dlist), and using the at-most-once invariant and
+existence, ownership, and conservation rules to implement two simple
+applications using this structure.</p>
+<h2 id="description">Description</h2>
+<p>You will first implement a templated double-ended, doubly-linked
+list, or Dlist. Then, you will use Dlist to build two applications: a
+music playlist manager and a call center simulation program.</p>
+<h3 id="1-the-double-ended-doubly-linked-list">1. The Double-Ended,
+Doubly-Linked List</h3>
+<p>The double-ended, doubly-linked list, or Dlist, is a templated
+container. It supports the following operational methods:</p>
+<ul>
+<li><p><strong>isEmpty</strong>: a predicate that returns true if the
+list is empty, false otherwise.</p></li>
+<li><p><strong>insertFront/insertBack</strong>: insert an object at the
+front/back of the list, respectively.</p></li>
+<li><p><strong>removeFront/removeBack</strong>: remove an object from
+the front/back of a non-empty list, respectively; throws an exception if
+the list is empty.</p></li>
+</ul>
+<p>Note that while this list is templated across the contained type,
+<code>T</code>, it is a container of pointers-to-<code>T</code>, not a
+container of instances of <code>T</code>. Insertion takes a
+pointer-to-<code>T</code> as an argument and puts that pointer into the
+node to be inserted. Removal removes a node and returns the
+pointer-to-<code>T</code> kept in that node. This ensures that the Dlist
+implementation knows that: it owns inserted objects, it is responsible
+for copying them if the list is copied, and it must destroy them if the
+list is destroyed.</p>
+<p>The complete interface of the Dlist class is provided in <a href="start-code/dlist.h"><strong><code>dlist.h</code></strong></a>. The
+code is replicated here for your convenience.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#ifndef DLIST_H</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define DLIST_H</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> emptyList <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="co">// OVERVIEW: an exception class</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">template</span> <span class="op">&lt;</span><span class="kw">class</span> T<span class="op">&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Dlist <span class="op">{</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="co">// OVERVIEW: contains a double-ended, doubly-linked list of objects</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a> <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Operational methods</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">bool</span> isEmpty<span class="op">()</span> <span class="at">const</span><span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="co">// EFFECTS: returns true if list is empty, false otherwise</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="dt">void</span> insertFront<span class="op">(</span>T <span class="op">*</span>op<span class="op">);</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="co">// MODIFIES: this</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="co">// EFFECTS: inserts op at the front of the list</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">void</span> insertBack<span class="op">(</span>T <span class="op">*</span>op<span class="op">);</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="co">// MODIFIES: this</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="co">// EFFECTS: inserts op at the back of the list</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  T <span class="op">*</span>removeFront<span class="op">();</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="co">// MODIFIES: this</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="co">// EFFECTS: removes and returns first object from non-empty list</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="co">// throws an instance of emptyList if empty</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  T <span class="op">*</span>removeBack<span class="op">();</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="co">// MODIFIES: this</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="co">// EFFECTS: removes and returns last object from non-empty list</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="co">// throws an instance of emptyList if empty</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Maintenance methods</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  Dlist<span class="op">();</span>                              <span class="co">// constructor</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  Dlist<span class="op">(</span><span class="at">const</span> Dlist <span class="op">&amp;</span>other<span class="op">);</span>              <span class="co">// copy constructor</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  Dlist<span class="op">(</span>Dlist <span class="op">&amp;&amp;</span>other<span class="op">)</span> <span class="kw">noexcept</span><span class="op">;</span>          <span class="co">// move constructor</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  Dlist <span class="op">&amp;</span><span class="kw">operator</span><span class="op">=(</span><span class="at">const</span> Dlist <span class="op">&amp;</span>other<span class="op">);</span>   <span class="co">// assignment operator</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  Dlist <span class="op">&amp;</span><span class="kw">operator</span><span class="op">=(</span>Dlist <span class="op">&amp;&amp;</span>other<span class="op">)</span> <span class="kw">noexcept</span><span class="op">;</span>  <span class="co">// move assignment operator</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="op">~</span>Dlist<span class="op">();</span>                              <span class="co">// destructor</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a> <span class="kw">private</span><span class="op">:</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="co">// A private type</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="kw">struct</span> node <span class="op">{</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    node <span class="op">*</span>next<span class="op">;</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    node <span class="op">*</span>prev<span class="op">;</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    T <span class="op">*</span>op<span class="op">;</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="op">};</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  node <span class="op">*</span>first<span class="op">{</span><span class="kw">nullptr</span><span class="op">};</span>  <span class="co">// The pointer to the first node (nullptr if none)</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  node <span class="op">*</span>last<span class="op">{</span><span class="kw">nullptr</span><span class="op">};</span>   <span class="co">// The pointer to the last node (nullptr if none)</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Utility methods</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="dt">void</span> removeAll<span class="op">();</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="co">// MODIFIES: this</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  <span class="co">// EFFECTS: called by destructor/operator= to remove and destroy all list</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  <span class="co">// elements</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  <span class="dt">void</span> copyAll<span class="op">(</span><span class="at">const</span> Dlist <span class="op">&amp;</span>other<span class="op">);</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="co">// MODIFIES: this</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="co">// EFFECTS: called by copy constructor/operator= to copy elements from a</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="co">// source instance l to this instance</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&quot;dlist_impl.h&quot;</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="pp">#endif</span></span></code></pre></div>
+<p>The definition of &quot;node&quot;, the private type for elements of the
+container list, is given in the private section of class Dlist. This is
+to prevent the clients of the class from using that type.</p>
+<p>In addition to the five operational methods, there are the usual four
+maintenance methods: the default constructor, the copy constructor, the
+assignment operator, and the destructor. Be sure that your copy
+constructor and assignment operator do full deep copies, including
+making copies of <code>T</code>&#39;s owned by the list.</p>
+<p>Finally, the class defines two private utility methods
+<code>removeAll</code> and <code>copyAll</code> that implement the
+behaviors common to two or more of the maintenance methods.</p>
+<p>You must implement each Dlist method in a file called
+<code>dlist_impl.h</code>. We will test your Dlist implementation
+separately from the other components of this project, so it must work
+independently of the two applications described below.</p>
+<p>To instantiate a Dlist of pointers-to-int, for example, you would
+declare the list:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Dlist<span class="op">&lt;</span><span class="dt">int</span><span class="op">&gt;</span> instance<span class="op">;</span></span></code></pre></div>
+<p>This instructs the compiler to instantiate a version of Dlist that
+contains pointers-to-int, and the compiler compiles a version of the
+Dlist template that contains such pointers-to-int.</p>
+<h3 id="2-music-playlist-manager">2. Music Playlist Manager</h3>
+<p>The first application you must write is a simple music playlist
+manager using a double-ended queue (Deque). A Deque is a generalization
+of a stack and a queue that supports adding and removing elements from
+either the front or the back. This is particularly useful because it
+perfectly exercises the full capabilities of your double-ended
+<code>Dlist</code>.</p>
+<p>We will implement a manager operating on dynamically allocated
+strings (song names). The program is invoked with no arguments, and
+starts out with an empty playlist. It takes its input from the standard
+input stream <code>cin</code>, and writes its output to the standard
+output stream <code>cout</code>. Some operations will add songs to the
+playlist or remove them. The playlist only contains single-word song
+names (i.e., strings without spaces).</p>
+<p>The following table gives the inputs your manager must respond to and
+what you must do for each.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>a <code>&lt;song&gt;</code></strong></td>
+<td>Append: read the next word as the song name, dynamically allocate a
+string object for it, and insert it at the back of the playlist.</td>
+</tr>
+<tr>
+<td><strong>p <code>&lt;song&gt;</code></strong></td>
+<td>Prepend: read the next word as the song name, dynamically allocate a
+string object for it, and insert it at the front of the playlist (to be
+played next).</td>
+</tr>
+<tr>
+<td><strong>y</strong></td>
+<td>Play: remove the front song from the playlist, print
+<code>Playing: &lt;song&gt;</code> followed by a newline, and then
+delete the string object to prevent memory leak. Requires a playlist
+with at least one song.</td>
+</tr>
+<tr>
+<td><strong>d</strong></td>
+<td>Drop: remove the back song from the playlist, print
+<code>Dropped: &lt;song&gt;</code> followed by a newline, and then
+delete the string object. Requires a playlist with at least one
+song.</td>
+</tr>
+<tr>
+<td><strong>l</strong></td>
+<td>List: print all songs in the playlist in one line, from front-most
+to back-most, each followed by a single space. The end of the output
+must be followed by a newline. This input is always valid and leaves the
+playlist unchanged. If the playlist is empty, this operation will print
+an empty line.</td>
+</tr>
+<tr>
+<td><strong>q</strong></td>
+<td>Quit: exit the manager. This input is always valid.</td>
+</tr>
+</tbody>
+</table>
+<p>Note that each command or song input is separated by whitespace
+(i.e., space, tab, or newline).</p>
+<p>You may not assume that the user input is always correct. There are
+two error messages to report:</p>
+<ol type="1">
+<li><p>If a user enters a single-character command that is not one of
+the valid command letters above, leave the playlist unchanged, advance
+to the next input, and print the following message:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;Bad input</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span></code></pre></div></li>
+<li><p>If a user enters the Play (<code>y</code>) or Drop
+(<code>d</code>) command on an empty playlist, leave the playlist
+unchanged, advance to the next input, and print the following
+message:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">std::</span>cout <span class="op">&lt;&lt;</span> <span class="st">&quot;Playlist is empty</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span></code></pre></div></li>
+</ol>
+<p>The priority of error checking is given by the above order, from
+highest to lowest. If there is more than one error, you only need to
+print the error with the highest priority.</p>
+<p>Note that the phrase &quot;leave the playlist unchanged&quot; is not to be
+taken literally. It is okay to pop songs off the playlist for testing
+and, if there are any problems, push them back onto the playlist (in the
+proper order) before reading the next input. You may assume that the
+user will not type End-of-File (EOF) before quitting.</p>
+<p><strong>Sample Input:</strong></p>
+<pre><code>a ShapeOfYou
+a Despacito
+p BlindingLights
+l
+y
+d
+y
+q</code></pre>
+<p><strong>Sample Output:</strong></p>
+<pre><code>BlindingLights ShapeOfYou Despacito 
+Playing: BlindingLights
+Dropped: Despacito
+Playing: ShapeOfYou</code></pre>
+<p>Implement your manager in a file called <code>playlist.cpp</code>. It
+must work correctly with any valid implementation of Dlist.</p>
+<h3 id="3-call-center-simulation">3. Call Center Simulation</h3>
+<p>The second application you must write is a simple discrete-event
+simulator, modeling the behavior of a single reservation agent at Delta
+Airlines. When a customer calls Delta, s/he is asked to enter his/her
+membership number. Calls are then answered in priority order: customers
+who are Platinum Elite (those having flown 75,000 miles or more in the
+current or previous calendar year) have their calls answered first,
+followed by Gold Elite (50,000 miles), Silver Elite (25,000 miles), and
+finally &quot;regular&quot; customers.</p>
+<p>We call this a discrete-event simulator because it considers time as
+a discrete sequence of points, with zero or more events happening at
+each point in time. In our simulator, time starts at &quot;time 0&quot;, and
+progresses in increments of one. Each increment is referred to as a
+&quot;tick&quot;.</p>
+<p>A discrete-event simulator is usually driven by a script of
+&quot;independent events&quot; plus a set of &quot;causal rules&quot;.</p>
+<p>In our simulator, the independent events are the set of customers
+that place calls to the call center. These events are in a file. The
+first line of the file has a single entry which is the number of events
+(N) contained in the next N lines. Each of those N lines has the
+following format:</p>
+<pre><code>&lt;timestamp&gt; &lt;name&gt; &lt;status&gt; &lt;duration&gt;</code></pre>
+<p>Each field is delimited by one or more whitespace characters. You may
+assume that the lines are sorted in timestamp-order, from lowest to
+highest. Timestamps need not be unique.</p>
+<ul>
+<li><p><code>&lt;timestamp&gt;</code>: an integer, zero or greater,
+denoting the tick at which this call comes in.</p></li>
+<li><p><code>&lt;name&gt;</code>: a string, which is the name of the
+caller and has no spaces.</p></li>
+<li><p><code>&lt;status&gt;</code>: one of the following four
+strings:</p>
+<ul>
+<li><p>&quot;regular&quot; - regular status</p></li>
+<li><p>&quot;silver&quot; - silver elite</p></li>
+<li><p>&quot;gold&quot; - gold elite</p></li>
+<li><p>&quot;platinum&quot; - platinum elite</p></li>
+</ul></li>
+<li><p><code>&lt;duration&gt;</code>: a positive integer, denoting the
+number of ticks required to service this call.</p></li>
+</ul>
+<p>You may assume that the input file is semantically and syntactically
+correct. Your simulator must obtain this input file from the standard
+input stream <code>cin</code>, not from an fstream. In other words, you
+will need to do input redirection using the <code>&lt;</code> operator
+on the command line.</p>
+<p>Your simulator will maintain four queues, one for each status level.
+The simulation proceeds as follows (these are the causal rules):</p>
+<ul>
+<li><p>At the beginning of a &quot;tick&quot;, announce it:</p>
+<pre><code>Starting tick #&lt;tick&gt;</code></pre></li>
+<li><p>Any callers with timestamps equal to that tick number are
+inserted into their appropriate queues. When a caller is inserted, you
+should print a message that looks like this:</p>
+<pre><code>Call from Jeff a silver member</code></pre></li>
+<li><p>If there are multiple callers calling in at one timestamp, they
+are announced in the order in which they appear in the input file. They
+are also inserted into their appropriate queues in the order in which
+they appear in the input file.</p></li>
+<li><p>After any new calls are inserted into the call queues, the
+(single) agent is allowed to act using the following rules:</p>
+<ul>
+<li><p>If the agent is not busy, the agent checks each queue, in
+priority order from Platinum to Regular. If the agent finds a call, the
+agent answers the call, printing a message such as:</p>
+<pre><code>Answering call from Jeff</code></pre>
+<p>This will keep the agent busy for <code>&lt;duration&gt;</code>
+ticks.</p></li>
+<li><p>If the agent was already busy at the beginning of this tick, the
+agent continues serving the current client until the required number of
+ticks has elapsed, and the clock advances.</p></li>
+<li><p>If the agent is not busy, and there are no current calls, the
+agent does nothing, and the clock advances (Don&#39;t forget to print the
+message &quot;Starting tick #<tick>&quot;.). The program terminates only when all
+listed calls have been placed, answered, and completed. In other words,
+the program should simulate until the time the agent finishes the
+service to the last call for its duration. The last message the program
+prints should be &quot;Starting tick #<tick>&quot; with <code>&lt;tick&gt;</code>
+being the time right after the answering of the last call is
+completed.</p></li>
+</ul></li>
+</ul>
+<p><strong>Sample Input:</strong></p>
+<pre><code>3
+0 Andrew gold 2
+0 Chris regular 1
+1 Brian silver 1</code></pre>
+<p><strong>Sample Output:</strong></p>
+<pre><code>Starting tick #0
+Call from Andrew a gold member
+Call from Chris a regular member
+Answering call from Andrew
+Starting tick #1
+Call from Brian a silver member
+Starting tick #2
+Answering call from Brian
+Starting tick #3
+Answering call from Chris
+Starting tick #4</code></pre>
+<p>Implement your simulator in a file called <code>call.cpp</code>. It
+must work correctly with any valid implementation of Dlist.</p>
+<h2 id="requirements">Requirements</h2>
+<ol type="1">
+<li><p>You must use your Dlist container to implement both your deque in
+the playlist manager and your queue(s) in the call simulator. You may
+use any type you see fit as the type <code>T</code> in the template for
+each application. However, remember that you only insert and remove
+pointers-to-objects. You must use the at-most-once invariant plus the
+Existence, Ownership, and Conservation rules when using your Dlist.
+Therefore, you can only insert dynamic objects.</p></li>
+<li><p>You may not leak memory in any way. To help you see if you are
+leaking memory, you may wish to call valgrind. The command to check
+memory leak is:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valgrind</span> <span class="at">--leak-check</span><span class="op">=</span>full <span class="op">&lt;</span>PROGRAM_COMMAND<span class="op">&gt;</span></span></code></pre></div>
+<p>Example:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valgrind</span> <span class="at">--leak-check</span><span class="op">=</span>full ./call <span class="op">&lt;</span> input-file</span></code></pre></div></li>
+<li><p>You must fully implement the Dlist ADT. Note that the
+implementations of the manager and simulator may not exercise all of a
+Dlist&#39;s functionality, but this is fine.</p></li>
+<li><p>You may <code>#include &lt;iostream&gt;</code>,
+<code>&lt;string&gt;</code>, <code>&lt;cstdlib&gt;</code>, and
+<code>&lt;cassert&gt;</code>. No other system header files may be
+included.</p></li>
+<li><p>Input and output should only be done where it is
+specified.</p></li>
+<li><p>You may not use the <code>goto</code> command.</p></li>
+<li><p>You may not have any global variables that are not
+<code>const</code>.</p></li>
+</ol>
+<h2 id="submission">Submission</h2>
+<p><a href="start-code/dlist.h"><strong><code>dlist.h</code></strong></a> is
+provided in the <a href="start-code/"><strong><code>start-code/</code></strong></a>
+directory. You should copy it into your working directory. <strong>DO
+NOT modify it!</strong></p>
+<p>JOJ will test your implementation of the Dlist methods by building a
+program from our <code>dlist.h</code>, your <code>dlist_impl.h</code>,
+and our test file. It will test your playlist manager and call center
+simulation by using our <code>dlist_impl.h</code> and your source
+files.</p>
+<p>You need to write three files:</p>
+<ul>
+<li><strong><code>dlist_impl.h</code>:</strong> implementation of the
+Dlist methods.</li>
+<li><strong><code>playlist.cpp</code>:</strong> implementation of the
+music playlist manager.</li>
+<li><strong><code>call.cpp</code>:</strong> implementation of the call
+center simulation.</li>
+</ul>
+<p>Put your <code>dlist_impl.h</code>, <code>playlist.cpp</code>, and
+<code>call.cpp</code> directly in your personal repository as
+<code>p5/dlist_impl.h</code>, <code>p5/playlist.cpp</code>, and
+<code>p5/call.cpp</code>, push and release. 
+</body>
+</html>

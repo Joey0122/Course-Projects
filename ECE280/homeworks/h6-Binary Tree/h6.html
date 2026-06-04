@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>VE280-26SP Homework 6</title>
+  <style>
+
+html {
+color: #1a1a1a;
+background-color: #fdfdfd;
+}
+body {
+margin: 0 auto;
+max-width: 36em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+background-color: white;
+}
+body {
+background-color: transparent;
+color: black;
+font-size: 12pt;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a {
+color: #1a1a1a;
+}
+a:visited {
+color: #1a1a1a;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid #e6e6e6;
+color: #606060;
+}
+code {
+white-space: pre-wrap;
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid #1a1a1a;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid #1a1a1a;
+border-bottom: 1px solid #1a1a1a;
+}
+th {
+border-top: 1px solid #1a1a1a;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">VE280-26SP Homework 6</h1>
+</header>
+<h1 id="ve280-26sp-homework-6">VE280-26SP Homework 6</h1>
+<h2 id="background">Background</h2>
+<p>A binary tree is a tree data structure in which each node has at most
+two children, referred to as the <strong>left child</strong> and the
+<strong>right child</strong>. The topmost node is called the
+<strong>root</strong>, and a node with no children is called a
+<strong>leaf</strong>. 
+<p>In this homework, you will implement a <code>BinaryTree</code> class
+supporting tree construction, deep copy, operator overloading, and basic
+tree operations.</p>
+<h2 id="description">Description</h2>
+<p>Each tree node stores an integer value and is predefined in <a href="h6.h"><strong><code>h6.h</code></strong></a> as:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> TreeNode <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> val<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  TreeNode <span class="op">*</span>left<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  TreeNode <span class="op">*</span>right<span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div>
+<p>The <code>BinaryTree</code> class has a single
+<strong>private</strong> data member:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>TreeNode <span class="op">*</span>root<span class="op">;</span>  <span class="co">// pointer to the root node; nullptr if the tree is empty</span></span></code></pre></div>
+<p>The following <strong>private</strong> helper methods are declared in
+<a href="h6.h"><strong><code>h6.h</code></strong></a> and
+must be implemented in <code>h6.cpp</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TreeNode *copy(TreeNode *root) const</code></td>
+<td>Recursively deep-copies the subtree rooted at <code>root</code>.
+Returns <code>nullptr</code> if <code>root</code> is
+<code>nullptr</code>.</td>
+</tr>
+<tr>
+<td><code>void removeAll(TreeNode *root) const</code></td>
+<td>Recursively deallocates all nodes in the subtree rooted at
+<code>root</code>.</td>
+</tr>
+<tr>
+<td><code>bool equal(TreeNode *root, TreeNode *other) const</code></td>
+<td>Recursively checks whether the subtree rooted at <code>root</code>
+is structurally identical to and value-equal to the subtree rooted at
+<code>other</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>You may add additional private helper methods in <a href="h6.h"><strong><code>h6.h</code></strong></a> if needed,
+but the <strong>public interface must remain unchanged</strong>.</p>
+<h2 id="methods-to-implement">Methods to Implement</h2>
+<p>Implement all methods listed below in <code>h6.cpp</code>.</p>
+<hr />
+<h3 id="default-constructor-binarytree">Default constructor
+<code>BinaryTree()</code></h3>
+<ul>
+<li><strong>Effects:</strong> Initializes an empty binary tree. Sets
+<code>root</code> to <code>nullptr</code>.</li>
+</ul>
+<hr />
+<h3 id="parameterized-constructor-binarytreeint-val">Parameterized
+constructor <code>BinaryTree(int val)</code></h3>
+<ul>
+<li><strong>Effects:</strong> Creates a single-node tree whose root
+holds value <code>val</code>. The left and right subtrees are both
+empty.</li>
+</ul>
+<hr />
+<h3 id="parameterized-constructor-binarytreeint-val-const-binarytree-left-const-binarytree-right">Parameterized
+constructor
+<code>BinaryTree(int val, const BinaryTree &amp;left, const BinaryTree &amp;right)</code></h3>
+<ul>
+<li><strong>Effects:</strong> Creates a tree whose root holds value
+<code>val</code>. Deep-copies <code>left</code> as the left subtree and
+<code>right</code> as the right subtree of the root.</li>
+</ul>
+<hr />
+<h3 id="copy-constructor-binarytreeconst-binarytree-other">Copy
+constructor <code>BinaryTree(const BinaryTree &amp;other)</code></h3>
+<ul>
+<li><strong>Effects:</strong> Creates a deep copy of <code>other</code>.
+Every node in <code>other</code> is recursively duplicated into the new
+tree.</li>
+</ul>
+<hr />
+<h3 id="assignment-operator-binarytree-operatorconst-binarytree-other">Assignment
+operator
+<code>BinaryTree &amp;operator=(const BinaryTree &amp;other)</code></h3>
+<ul>
+<li><strong>Effects:</strong> Replaces the content of this tree with a
+deep copy of <code>other</code>. Self-assignment (i.e.,
+<code>tree = tree</code>) must be handled correctly - no crash and no
+memory leak.</li>
+<li><strong>Returns:</strong> A reference to <code>*this</code>.</li>
+</ul>
+<hr />
+<h3 id="destructor-binarytree">Destructor
+<code>~BinaryTree()</code></h3>
+<ul>
+<li><strong>Effects:</strong> Deallocates all nodes in the tree.</li>
+</ul>
+<hr />
+<h3 id="bool-operatorconst-binarytree-other-const"><code>bool operator==(const BinaryTree &amp;other) const</code></h3>
+<ul>
+<li><strong>Returns:</strong> <code>true</code> if the two trees are
+structurally identical and all corresponding nodes hold equal values;
+<code>false</code> otherwise.</li>
+</ul>
+<hr />
+<h3 id="bool-operatorconst-binarytree-other-const-1"><code>bool operator!=(const BinaryTree &amp;other) const</code></h3>
+<ul>
+<li><strong>Returns:</strong> <code>true</code> if the two trees are not
+equal; <code>false</code> otherwise.</li>
+</ul>
+<hr />
+<h3 id="bool-isempty-const"><code>bool isEmpty() const</code></h3>
+<ul>
+<li><strong>Returns:</strong> <code>true</code> if the tree is empty
+(<code>root == nullptr</code>); <code>false</code> otherwise.</li>
+</ul>
+<hr />
+<h3 id="int-sum-const"><code>int sum() const</code></h3>
+<ul>
+<li><strong>Returns:</strong> The sum of all node values in the tree.
+Returns <code>0</code> if the tree is empty.</li>
+</ul>
+<hr />
+<h3 id="int-depth-const"><code>int depth() const</code></h3>
+<ul>
+<li><strong>Returns:</strong> The number of nodes on the longest path
+from the root to any leaf. Returns <code>0</code> for an empty tree and
+<code>1</code> for a single-node tree.</li>
+</ul>
+<p><strong>Example:</strong> For the tree shown in the <a href="#Background"><strong>Background</strong></a> section,
+<code>depth()</code> returns <code>4</code>.</p>
+<hr />
+<h3 id="operator"><code>operator&lt;&lt;</code></h3>
+<ul>
+<li><strong>Effects:</strong> Performs an <strong>in-order
+traversal</strong> (left subtree <span class="math inline">→</span> root
+<span class="math inline">→</span> right subtree) and writes each node
+value to <code>os</code>. Values are separated by a single space. No
+trailing space or newline is written. If the tree is empty, nothing is
+written to <code>os</code>.</li>
+<li><strong>Returns:</strong> The output stream <code>os</code>.</li>
+</ul>
+<p><strong>Example:</strong> For the tree shown in the <a href="#Background"><strong>Background</strong></a> section, the output
+is:</p>
+<pre><code>2 7 5 6 11 1 9 5 9</code></pre>
+<hr />
+<h2 id="input-format">Input Format</h2>
+<p>You are required to write a <code>main.cpp</code> that maintains a
+named store of <code>BinaryTree</code> objects, reads commands from
+standard input, calls the corresponding methods, and prints results
+until EOF.</p>
+<p>Each command occupies a single line with space-separated tokens. Tree
+names are arbitrary non-whitespace strings. All referenced names are
+guaranteed to exist when a command is issued, except for the destination
+of commands that create a new tree (<code>NEW_EMPTY</code>,
+<code>NEW_VAL</code>, <code>NEW_TREE</code>, <code>COPY</code>). If a
+destination name already exists, the old tree is replaced and its memory
+is properly freed.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Format</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEW_EMPTY &lt;name&gt;</code></td>
+<td>Single line</td>
+<td>Creates tree <code>name</code> using the default constructor</td>
+</tr>
+<tr>
+<td><code>NEW_VAL &lt;name&gt; &lt;val&gt;</code></td>
+<td>Single line</td>
+<td>Creates tree <code>name</code> with a single node of value
+<code>val</code></td>
+</tr>
+<tr>
+<td><code>NEW_TREE &lt;name&gt; &lt;val&gt; &lt;left&gt; &lt;right&gt;</code></td>
+<td>Single line</td>
+<td>Creates tree <code>name</code> with root value <code>val</code>,
+using <code>left</code> and <code>right</code> as subtrees
+(deep-copied)</td>
+</tr>
+<tr>
+<td><code>COPY &lt;dst&gt; &lt;src&gt;</code></td>
+<td>Single line</td>
+<td>Creates tree <code>dst</code> using the copy constructor from
+<code>src</code></td>
+</tr>
+<tr>
+<td><code>ASSIGN &lt;dst&gt; &lt;src&gt;</code></td>
+<td>Single line</td>
+<td>Assigns <code>src</code> to <code>dst</code> using the assignment
+operator; <code>dst</code> is guaranteed to already exist</td>
+</tr>
+<tr>
+<td><code>SELF_ASSIGN &lt;name&gt;</code></td>
+<td>Single line</td>
+<td>Performs <code>name = name</code> (self-assignment test)</td>
+</tr>
+<tr>
+<td><code>EQUAL &lt;name1&gt; &lt;name2&gt;</code></td>
+<td>Single line</td>
+<td>Prints <code>true</code> if <code>name1 == name2</code>,
+<code>false</code> otherwise</td>
+</tr>
+<tr>
+<td><code>NOT_EQUAL &lt;name1&gt; &lt;name2&gt;</code></td>
+<td>Single line</td>
+<td>Prints <code>true</code> if <code>name1 != name2</code>,
+<code>false</code> otherwise</td>
+</tr>
+<tr>
+<td><code>IS_EMPTY &lt;name&gt;</code></td>
+<td>Single line</td>
+<td>Prints <code>true</code> if <code>name.isEmpty()</code>,
+<code>false</code> otherwise</td>
+</tr>
+<tr>
+<td><code>SUM &lt;name&gt;</code></td>
+<td>Single line</td>
+<td>Prints the result of <code>name.sum()</code></td>
+</tr>
+<tr>
+<td><code>DEPTH &lt;name&gt;</code></td>
+<td>Single line</td>
+<td>Prints the result of <code>name.depth()</code></td>
+</tr>
+<tr>
+<td><code>PRINT &lt;name&gt;</code></td>
+<td>Single line</td>
+<td>Prints the result of <code>operator&lt;&lt;</code> followed by a
+newline; prints an empty line if <code>name</code> is empty</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sample-input">Sample Input</h2>
+<pre><code>NEW_EMPTY a
+IS_EMPTY a
+SUM a
+DEPTH a
+PRINT a
+NEW_VAL d 1
+NEW_VAL e 3
+NEW_TREE a 2 d e
+IS_EMPTY a
+SUM a
+DEPTH a
+PRINT a
+COPY b a
+EQUAL a b
+NOT_EQUAL a b
+NEW_EMPTY c
+EQUAL a c
+NOT_EQUAL a c
+ASSIGN c a
+SELF_ASSIGN a</code></pre>
+<h2 id="sample-output">Sample Output</h2>
+<pre><code>true
+0
+0
+
+false
+6
+2
+1 2 3
+true
+false
+false
+true</code></pre>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>Implement all methods listed above in <code>h6.cpp</code>, and write
+the driver program in <code>main.cpp</code>. You may add additional
+<strong>private</strong> helper methods in <a href="h6.h"><strong><code>h6.h</code></strong></a>, but
+<strong>do not change the public interface</strong>.</li>
+<li>All copies must be <strong>deep copies</strong> - modifying one
+<code>BinaryTree</code> object must not affect any other.</li>
+<li>The assignment operator must handle self-assignment correctly.</li>
+<li>There must be <strong>no memory leaks</strong>. Memory leaks in
+hidden cases will result in a score of zero for the affected case. You
+can check for memory leaks locally using:
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">valgrind</span> <span class="at">--leak-check</span><span class="op">=</span>full ./your_program</span></code></pre></div></li>
+<li>In <code>operator&lt;&lt;</code>, do <strong>not</strong> append a
+trailing space or newline.</li>
+<li>Output must match exactly. Any typo or formatting error will be
+treated as a failed test case.</li>
+</ul>
+<h2 id="submission">Submission</h2>
+<p>Put your <code>h6.h</code>, <code>h6.cpp</code>, and
+<code>main.cpp</code> directly in your personal repository as
+<code>h6/h6.h</code>, <code>h6/h6.cpp</code>, and
+<code>h6/main.cpp</code>, push and release. The scope of the commit
+message should be <code>h6</code>, and both the release tag and release
+name should be <code>h6</code>.</p>
+<p>JOJ will open between <strong>2026-04-17 00:05:00+08:00</strong> and
+<strong>2026-04-25 00:05:00+08:00</strong>.</p>
+
+</div>
+</body>
+</html>

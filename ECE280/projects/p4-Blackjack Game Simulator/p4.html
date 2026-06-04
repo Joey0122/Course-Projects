@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VE280-26SP Project 4</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f3ea;
+        --panel: #fffdf8;
+        --text: #1f1d19;
+        --muted: #6e665a;
+        --line: #ddd2bf;
+        --accent: #7a3f0e;
+        --code-bg: #f3ede1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: linear-gradient(180deg, #f0eadc 0%, var(--bg) 35%, #efe5d3 100%);
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      main {
+        width: min(980px, calc(100vw - 32px));
+        margin: 32px auto 48px;
+        padding: 40px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: 0 18px 50px rgba(61, 43, 20, 0.08);
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        margin: 0 0 16px;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        letter-spacing: 0.01em;
+      }
+
+      h2 {
+        margin-top: 40px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        font-size: 1.7rem;
+      }
+
+      h3 {
+        margin-top: 28px;
+        font-size: 1.3rem;
+      }
+
+      p,
+      ul,
+      ol,
+      pre {
+        margin: 0 0 18px;
+      }
+
+      ul,
+      ol {
+        padding-left: 24px;
+      }
+
+      li + li {
+        margin-top: 10px;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        font-size: 0.95em;
+        background: var(--code-bg);
+        padding: 0.1em 0.35em;
+        border-radius: 6px;
+      }
+
+      pre {
+        overflow-x: auto;
+        position: relative;
+        padding: 44px 18px 16px;
+        background: var(--code-bg);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+
+      pre code {
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      strong {
+        color: #241c12;
+      }
+
+      .copy-button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 253, 248, 0.95);
+        color: var(--muted);
+        font: 600 0.78rem/1.1 Georgia, "Times New Roman", serif;
+        cursor: pointer;
+      }
+
+      .copy-button:hover {
+        color: var(--accent);
+        border-color: #c9b69b;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>VE280-26SP Project 4</h1>
+      <p class="lead">
+        This project is to give you experience in implementing abstract data types (ADTs), using interfaces
+        (abstract base classes), and using interface/implementation inheritance.
+      </p>
+
+      <h2>Description: Rules of Blackjack</h2>
+      <p>
+        In this project, we will implement a simplified version of the card game called Blackjack, also
+        sometimes called 21. It is a relatively simple game played with a standard deck of 52 playing cards.
+        There are two participants, a dealer and a player. The player starts with a bankroll, and the game
+        progresses in rounds called hands.
+      </p>
+      <p>
+        At the start of each hand, the player decides how much to wager on this hand. It can be any amount
+        between some minimum allowable wager and the player's total bankroll, inclusive. After the wager, the
+        dealer deals a total of four cards: the first face-up to the player, the second face-up to himself, the
+        third face-up to the player, and the fourth face-down to himself. The second card of the dealer that is
+        face-down is called the hole card.
+      </p>
+      <p>
+        The player then examines his cards, forming a total. Each card 2-10 is worth its spot value; each face
+        card (jack, queen, king) is also worth 10. An ace is worth either 1 or 11---whichever is more
+        advantageous to the player (i.e., as close to 21 as possible without going over). If the total includes
+        an ace counted as 11, the total is called "soft", otherwise it is called "hard".
+      </p>
+      <p>
+        The game progresses first with the player, then the dealer. The player's goal is to build a hand that
+        is as close to 21 as possible without going over---the latter is called a "bust", and a player who
+        busts loses the hand without forcing the dealer to play. As long as the player believes another card
+        will help, the player "hits"---asks the dealer for another card. Each of these additional cards is dealt
+        face-up. This process ends either when the player decides to "stand"---ask for no cards, or the player
+        busts. Note that a player can stand with two cards; one need not hit at all in a hand.
+      </p>
+      <p>
+        If the player is dealt an ace plus any ten or face card (jack, queen, king), the player's hand is
+        called a "natural 21", and the player's wager is paid off with 3 to 2 odds, without examining the
+        dealer's cards. In other words, if the player had wagered 10, the player would win 15 (i.e., his
+        bankroll will increase by 15) if dealt a natural 21. Note that, since we are working with integers,
+        you'll have to be a bit careful with the 3/2 payout. For example, a wager of 5 would pay 7 if a natural
+        21 is dealt, since <code>(3*5)/2</code> is 7 in integer arithmetic.
+      </p>
+      <p>
+        If the player neither busts nor is dealt a natural 21, play then progresses to the dealer. The dealer
+        must hit until he either reaches a total greater than or equal to 17 (hard or soft), or busts. If the
+        dealer busts, the player wins. Otherwise, the two totals are compared. If the dealer's total is higher,
+        the player's bankroll decreases by the amount of his wager. If the player's total is higher, his bankroll
+        increases by the amount of his wager. If the totals are equal, the bankroll is unchanged; this is called
+        a "push".
+      </p>
+      <p>
+        Note that this is a very simplified form of the game: we do not split pairs, allow double-down bets, or
+        take insurance, etc. (<a href="http://en.wikipedia.org/wiki/Blackjack">Wikipedia/Blackjack</a>)
+      </p>
+
+      <h2>Description: Programming Assignment</h2>
+      <p>
+        You will provide one or more implementations of four separate abstractions for this project: a deck of
+        cards, a blackjack hand, a blackjack player, and a game driver. All files referenced in this
+        specification are located in the <code>start-code/</code> directory.
+      </p>
+      <p>
+        You may copy them to your private directory space, but <strong>do not modify</strong> them in any way.
+        This will help ensure that your submitted project compiles correctly.
+      </p>
+
+      <h3>1. The Deck ADT</h3>
+      <p>Your first task is to implement the following ADT representing a deck of cards:</p>
+      <pre><code class="language-cpp">class DeckEmpty {  // An exception type
+};
+
+const int DeckSize = 52;
+
+class Deck {
+  // A standard deck of 52 playing cards---no jokers
+  Card deck[DeckSize]{};  // The deck of cards
+  int next = 0;           // The next card to deal
+
+ public:
+  Deck();
+  // EFFECTS: constructs a "newly opened" deck of cards.  First the
+  // spades from 2-A, then the hearts, then the clubs, then the
+  // diamonds.  The first card dealt should be the 2 of Spades.
+
+  void reset();
+  // EFFECTS: resets the deck to the state of a "newly opened" deck
+  // of cards.
+
+  void shuffle(int n);
+  // REQUIRES: n is between 0 and 52, inclusive.
+
+  // MODIFIES: this
+
+  // EFFECTS: cut the deck into two segments: the first n cards,
+  // called the "left", and the rest called the "right".  Note that
+  // either right or left might be empty.  Then, rearrange the deck
+  // to be the first card of the right, then the first card of the
+  // left, the 2nd of right, the 2nd of left, and so on.  Once one
+  // side is exhausted, fill in the remainder of the deck with the
+  // cards remaining in the other side.  Finally, make the first
+  // card in this shuffled deck the next card to deal.  For example,
+  // shuffle(26) on a newly-reset() deck results in: 2-clubs,
+  // 2-spades, 3-clubs, 3-spades ... A-diamonds, A-hearts.
+  //
+  // Note: if shuffle is called on a deck that has already had some
+  // cards dealt, those cards should first be restored to the deck
+  // in the order in which they were dealt, preserving the most
+  // recent post-shuffled/post-reset state.  After shuffling, the
+  // next card to deal is the first one in the deck.
+
+  Card deal();
+  // MODIFIES: this
+
+  // EFFECTS: returns the next card to be dealt.  If no cards
+  // remain, throws an instance of DeckEmpty.
+
+  int cardsLeft() const;
+  // EFFECTS: returns the number of cards in the deck that have not
+  // been dealt since the last reset/shuffle.
+};</code></pre>
+      <p>
+        The Deck ADT is specified in <code>deck.h</code>. The Deck ADT depends on the following Card type:
+      </p>
+      <pre><code class="language-cpp">constexpr int NUM_SUITS = 4;
+constexpr int NUM_SPOTS = 13;
+
+enum class Suit : uint8_t { SPADES, HEARTS, CLUBS, DIAMONDS };
+
+extern const char *const SuitNames[NUM_SUITS];
+
+enum class Spot : uint8_t {
+  TWO,
+  THREE,
+  FOUR,
+  FIVE,
+  SIX,
+  SEVEN,
+  EIGHT,
+  NINE,
+  TEN,
+  JACK,
+  QUEEN,
+  KING,
+  ACE
+};
+
+extern const char *const SpotNames[NUM_SPOTS];
+
+struct Card {
+  Spot spot;
+  Suit suit;
+};</code></pre>
+      <p>
+        which is declared in <code>card.h</code>, implemented by <code>card.cpp</code>, and included by
+        <code>deck.h</code>. The file <code>card.cpp</code> defines <code>SpotNames</code> and
+        <code>SuitNames</code> for you, so that <code>SuitNames[HEARTS]</code> evaluates to "Hearts", and so on.
+      </p>
+      <p>
+        Note that the keyword <code>extern</code> tells the compiler that a global variable exists (and is
+        defined somewhere) so that it can compile any code using the global variable. In the linking step, the
+        linker will resolve the references of the global variable to its unique definition in one of the compiled
+        files.
+      </p>
+      <p>You are asked to put your implementation of this ADT in a file named <code>deck.cpp</code>.</p>
+
+      <h3>2. The Hand Interface</h3>
+      <p>Your second task is to implement the following ADT representing a blackjack hand:</p>
+      <pre><code class="language-cpp">struct HandValue {
+  int count;  // Value of hand
+  bool soft;  // true if hand value is a soft count
+};
+
+class Hand {
+  // OVERVIEW: A blackjack hand of zero or more cards
+  // Note: this really is the only private state you need!
+  HandValue curValue;
+
+ public:
+  Hand();
+  // EFFECTS: establishes an empty blackjack hand.
+
+  void discardAll();
+  // MODIFIES: this
+  // EFFECTS: discards any cards presently held, restoring the state
+  // of the hand to that of an empty blackjack hand.
+
+  void addCard(Card card);
+  // MODIFIES: this
+  // EFFECTS: adds the card "c" to those presently held.
+
+  HandValue handValue() const;
+  // EFFECTS: returns the present value of the blackjack hand.  The
+  // count field is the highest blackjack total possible without
+  // going over 21.  The soft field should be true if and only if at
+  // least one ACE is present, and its value is counted as 11 rather
+  // than 1.  If the hand is over 21, any value over 21 may be returned.
+  //
+  // Note: the const qualifier at the end of handValue means that
+  // you are not allowed to change any member variables inside
+  // handValue.  It is required because Players only get const Hands
+  // passed to them, and therefore can only call methods guaranteed
+  // not to change the hand.
+};</code></pre>
+      <p>
+        The Hand ADT is specified in <code>hand.h</code>. The Hand ADT depends on the Card type, and includes
+        <code>card.h</code>. You are asked to put your implementation of this ADT in a file named
+        <code>hand.cpp</code>.
+      </p>
+
+      <h3>3. The Player Interface</h3>
+      <p>Your third task is to implement two different blackjack players. The interface for a Player is:</p>
+      <pre><code class="language-cpp">class Player {
+  // A virtual base class, providing the player interface
+ public:
+  Player() = default;
+  Player(const Player &) = default;
+  Player &operator=(const Player &) = default;
+  Player(Player &&) = default;
+  Player &operator=(Player &&) = default;
+
+  virtual int bet(unsigned int bankroll, unsigned int minimum) = 0;
+  // REQUIRES: bankroll >= minimum
+  // EFFECTS: returns the player's bet, between minimum and bankroll
+  // inclusive
+
+  virtual bool draw(Card dealer,              // Dealer's "up card"
+                    const Hand &player) = 0;  // Player's current hand
+  // EFFECTS: returns true if the player wishes to be dealt another
+  // card, false otherwise.
+
+  virtual void expose(Card card) = 0;
+  // EFFECTS: allows the player to "see" the newly-exposed card c.
+  // For example, each card that is dealt "face up" is expose()d.
+  // Likewise, if the dealer must show his "hole card", it is also
+  // expose()d.  Note: not all cards dealt are expose()d---if the
+  // player goes over 21 or is dealt a natural 21, the dealer need
+  // not expose his hole card.
+
+  virtual void shuffled() = 0;
+  // EFFECTS: tells the player that the deck has been re-shuffled.
+
+  virtual ~Player() {}
+  // Note: this is here only to suppress a compiler warning.
+  //       Destructors are not needed for this project.
+};</code></pre>
+      <p>
+        The Player ADT is specified in <code>player.h</code>. The Player ADT depends on the Hand type, and
+        includes <code>hand.h</code>. You are to implement two different derived classes from this interface.
+      </p>
+      <p>
+        The first derived class is the <strong>Simple player</strong>, who plays a simplified version of a basic
+        strategy for blackjack. The simple player always places the minimum allowable wager, and decides to hit
+        or stand based on the following rules and whether or not the player has a "hard count" or "soft count":
+      </p>
+      <p>
+        The first set of rules applies if the player has a "hard count", i.e., his best total counts an Ace (if
+        any) for 1, not 11, or if his hand does not contain an Ace.
+      </p>
+      <ul>
+        <li>If the player's hand totals 11 or less, he always hits.</li>
+        <li>If the player's hand totals 12, he stands if the dealer shows 4, 5, or 6; otherwise he hits.</li>
+        <li>
+          If the player's hand totals between 13 and 16 inclusive, he stands if the dealer shows a 2 through a
+          6 inclusive; otherwise he hits.
+        </li>
+        <li>If the player's hand totals 17 or greater, he always stands.</li>
+      </ul>
+      <p>
+        The second set of rules applies if the player has a "soft count"---his best total includes one Ace worth
+        11. (Note that a hand would never count two Aces as 11 each---that's a bust of 22.)
+      </p>
+      <ul>
+        <li>If the player's hand totals 17 or less, he always hits.</li>
+        <li>If the player's hand totals 18, he stands if the dealer shows a 2, 7, or 8, otherwise he hits.</li>
+        <li>If the player's hand totals 19 or greater, he always stands.</li>
+      </ul>
+      <p>
+        The second derived class is the <strong>Counting player</strong>. This player counts cards in addition to
+        playing the basic strategy. The intuition behind card counting is that when the deck has more face cards
+        (worth 10) than low-numbered cards, the deck is favorable to the player. The converse is also true.
+      </p>
+      <p>
+        The Counting player keeps a running "count" of the cards he has seen from the deck. Each time he sees
+        (via the <code>expose()</code> method) a 10, Jack, Queen, King, or Ace, he subtracts one from the count.
+        Each time he sees a 2, 3, 4, 5, or 6, he adds one to the count. When he sees that the deck is
+        <code>shuffled()</code>, the count is reset to zero. Whenever the count is +2 or greater and he has
+        enough bankroll (larger than or equal to the double of the minimum), the Counting player bets double the
+        minimum, otherwise (i.e., including the situation where count &gt;= +2 but the bankroll is less than the
+        double of the minimum) he bets the minimum. The Counting player should not re-implement methods of the
+        Simple player unnecessarily.
+      </p>
+      <p>
+        The code for both of these Players must be implemented in a file named <code>player.cpp</code>. You must
+        also declare a static global instance of each of the two Players you implement in your
+        <code>player.cpp</code> file. Finally, you should implement the following "access" functions that return
+        pointers to each of these two global instances in your <code>player.cpp</code> file.
+      </p>
+      <pre><code class="language-cpp">extern Player *get_Simple();
+extern Player *get_Counting();</code></pre>
+
+      <h3>4. The Driver Program</h3>
+      <p>
+        Finally, you are to implement a driver program that can be used to simulate this version of blackjack
+        given your implementation of the ADTs described above.
+      </p>
+      <p>You are asked to put your implementation of this driver program in a file named <code>blackjack.cpp</code>.</p>
+      <p>The driver program, when run, takes three arguments:</p>
+      <pre><code>&lt;bankroll&gt; &lt;hasnds&gt; [simple|counting]</code></pre>
+      <p>
+        The first argument is an integer denoting the player's starting bankroll. The second argument is the
+        maximum number of hands to play in the simulation. You can assume that these two integers input by the
+        user are positive ( <code>$\geq$ 1</code> ) and within an upper limit of 10000. The final argument is one
+        of the two strings "simple" or "counting", denoting which of the two players to use in the simulation.
+      </p>
+      <p>For example, suppose that your program is called <code>blackjack</code>. It may be invoked by typing in a terminal:</p>
+      <pre><code class="language-bash">./blackjack 100 3 simple</code></pre>
+      <p>Then your program simulates the simple player playing 3 hands with an initial bankroll of 100.</p>
+      <p>
+        The driver first shuffles the deck. To shuffle the deck, you choose seven cuts between 13 and 39
+        inclusive at random, shuffling the deck with each of these cuts. We have supplied a header,
+        <code>rand.h</code>, and an implementation, <code>rand.cpp</code>, that define a function that provides
+        these random cuts. Each time the deck is shuffled, first announce it:
+      </p>
+      <pre><code class="language-cpp">cout &lt;&lt; "Shuffling the deck\n";</code></pre>
+      <p>And announce each of the seven cut points:</p>
+      <pre><code class="language-cpp">cout &lt;&lt; "cut at " &lt;&lt; cut &lt;&lt; "\n";</code></pre>
+      <p>
+        then be sure to tell the player via <code>shuffle()</code>. <strong>Note:</strong> you should always
+        print the message corresponding to the initial shuffle before you do anything further.
+      </p>
+      <p>
+        We assume that the minimum bet is 5. Then, while the player's bankroll is larger than or equal to the
+        minimum bet of 5 and there are hands left to be played:
+      </p>
+      <ul>
+        <li>
+          <strong>Announce the hand:</strong>
+          <pre><code class="language-cpp">cout &lt;&lt; "Hand " &lt;&lt; thishand &lt;&lt; " bankroll " &lt;&lt; bankroll &lt;&lt; "\n";</code></pre>
+          where the variable <code>thishand</code> is the hand number, starting from 1.
+        </li>
+        <li>
+          <strong>If there are strictly fewer than 20 cards left, reshuffle the deck as described above.</strong>
+          Note that this happens only at the beginning of each hand. It does not occur during a hand even if the
+          number of cards is fewer than 20.
+        </li>
+        <li>
+          <strong>Ask the player for a wager and announce it:</strong>
+          <pre><code class="language-cpp">cout &lt;&lt; "Player bets " &lt;&lt; wager &lt;&lt; "\n";</code></pre>
+        </li>
+        <li>
+          <strong>Deal four cards:</strong> one face-up to the player, one face-up to the dealer, one face-up to
+          the player, and one face-down to the dealer. Announce the face-up cards using cout. For example:
+          <pre><code>Player dealt Ace of Spades
+Dealer dealt Two of Hearts</code></pre>
+          Use the <code>SpotNames</code> and <code>SuitNames</code> arrays for this, and be sure to
+          <code>expose()</code> any face-up cards to the player.
+        </li>
+        <li>
+          <strong>If the player is dealt a natural 21, immediately pay the player 3/2 of his bet.</strong>
+          Note that, since we are working with integers, you'll have to be a bit careful with the 3/2 payout. For
+          example, a wager of 5 would pay 7 if a natural 21 is dealt, since <code>(3*5)/2</code> is 7 in integer
+          arithmetic. In this case, announce the win:
+          <pre><code class="language-cpp">cout &lt;&lt; "Player dealt natural 21\n";</code></pre>
+        </li>
+        <li>
+          <strong>If the player is not dealt a natural 21, have the player play his hand.</strong> Draw cards
+          until the player either stands or busts. Announce and <code>expose()</code> each card dealt as above.
+        </li>
+        <li>
+          <strong>Announce the player's total:</strong>
+          <pre><code class="language-cpp">cout &lt;&lt; "Player's total is " &lt;&lt; playerCount &lt;&lt; "\n";</code></pre>
+          where the variable <code>player_count</code> is the total value of the player's hand. If the player
+          busts, say so:
+          <pre><code class="language-cpp">cout &lt;&lt; "Player busts\n";</code></pre>
+          deducting the wager from the bankroll and moving on to the next hand.
+        </li>
+        <li>
+          <strong>If the player hasn't busted, announce and expose the dealer's hole card.</strong> For example:
+          <pre><code>Dealer's hole card is Ace of Spades</code></pre>
+          (Note: the hole card is NOT exposed if either the player busts or is dealt a natural 21.)
+        </li>
+        <li>
+          <strong>If the player hasn't busted, play the dealer's hand.</strong> The dealer must hit until reaching
+          seventeen or busting. Announce and expose each card as above.
+        </li>
+        <li>
+          <strong>Announce the dealer's total:</strong>
+          <pre><code class="language-cpp">cout &lt;&lt; "Dealer's total is " &lt;&lt; dealerCount &lt;&lt; "\n";</code></pre>
+          where the variable <code>dealer_count</code> is the total value of the dealer's hand. If the dealer
+          busts, say so:
+          <pre><code class="language-cpp">cout &lt;&lt; "Dealer busts\n";</code></pre>
+          crediting the wager to the bankroll and moving on to the next hand.
+        </li>
+        <li>
+          <strong>If neither the dealer nor the player bust, compare the totals and announce the outcome.</strong>
+          Credit the bankroll, debit it, or leave it unchanged as appropriate.
+          <pre><code class="language-cpp">cout &lt;&lt; "Dealer wins\n";
+cout &lt;&lt; "Player wins\n";
+cout &lt;&lt; "Push\n";</code></pre>
+        </li>
+        <li>
+          <strong>
+            If the player's bankroll is larger than or equal to the minimum bet of 5 and there are hands left to
+            be played, then continue to play the next hand
+          </strong>
+          (i.e., start again from the first bullet point "Announce the hand").
+        </li>
+      </ul>
+      <p>
+        Finally, when the player either has too little money to make a minimum wager or the allotted hands have
+        been played, announce the outcome:
+      </p>
+      <pre><code class="language-cpp">cout &lt;&lt; "Player has " &lt;&lt; bankroll &lt;&lt; " after " &lt;&lt; thishand &lt;&lt; " hands\n";</code></pre>
+      <p>
+        where the variable <code>thishand</code> is the current hand number. In the special case where the initial
+        bankroll is less than the minimum, we have <code>thishand = 0</code>, since the player hasn't played any
+        hand yet. Furthermore, in this special case, the initial shuffle of the deck should still be announced
+        before you print the status of the player.
+      </p>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li>
+          You may <code>#include &lt;iostream&gt;</code>, <code>&lt;stdexcept&gt;</code>, <code>&lt;iomanip&gt;</code>,
+          <code>&lt;string&gt;</code>, <code>&lt;cstdlib&gt;</code>, and <code>&lt;cassert&gt;</code>. No other system
+          header files may be included, and you may not make any call to any function in any other library.
+        </li>
+        <li>Output should only be done where it is specified.</li>
+        <li>You may not use the <code>goto</code> command.</li>
+        <li>
+          You may not have any global variables in the driver. You may use global state in the class
+          implementations, but it must be <code>static</code> and (except for the two players)
+          <code>const</code>.
+        </li>
+        <li>
+          You may assume that functions are called consistently with their advertised specifications. This means
+          you need not perform error checking. However, when testing your code in concert, you may use the
+          <code>assert()</code> macro to program defensively.
+        </li>
+      </ul>
+
+      <h2>Sample Output</h2>
+      <p>Invoking the driver with arguments <code>100 1 simple</code> produces output:</p>
+      <pre><code>Shuffling the deck
+cut at 39
+cut at 22
+cut at 33
+cut at 37
+cut at 38
+cut at 37
+cut at 38
+Hand 1 bankroll 100
+Player bets 5
+Player dealt King of Spades
+Dealer dealt Three of Diamonds
+Player dealt Six of Diamonds
+Player's total is 16
+Dealer's hole card is Four of Spades
+Dealer dealt Ten of Hearts
+Dealer's total is 17
+Dealer wins
+Player has 95 after 1 hands</code></pre>
+
+      <h2>Submission</h2>
+      <p>
+        There are five header files (<code>card.h</code>, <code>deck.h</code>, <code>hand.h</code>,
+        <code>player.h</code>, and <code>rand.h</code>) and two C++ source files (<code>card.cpp</code> and
+        <code>rand.cpp</code>) provided in the <code>start-code/</code> directory.
+      </p>
+      <p>You should copy these files into your working directory. <strong>DO NOT modify them!</strong></p>
+      <p>
+        You need to write four other C++ source files: <code>deck.cpp</code>, <code>hand.cpp</code>,
+        <code>player.cpp</code>, and <code>blackjack.cpp</code>. They are discussed above and summarized below:
+      </p>
+      <ul>
+        <li><strong><code>deck.cpp</code>:</strong> your Deck ADT implementation</li>
+        <li><strong><code>hand.cpp</code>:</strong> your Hand ADT implementation</li>
+        <li><strong><code>player.cpp</code>:</strong> your two Player ADT implementations</li>
+        <li><strong><code>blackjack.cpp</code>:</strong> your simulation driver</li>
+      </ul>
+      <p>
+        Put your <code>deck.cpp</code>, <code>hand.cpp</code>, <code>player.cpp</code>, and
+        <code>blackjack.cpp</code> directly in your personal repository as <code>p4/deck.cpp</code>,
+        <code>p4/hand.cpp</code>, <code>p4/player.cpp</code>, and <code>p4/blackjack.cpp</code>, push and
+        release. The scope of the commit message should be <code>p4</code>, and both the release tag and release
+        name should be <code>p4</code>.
+      </p>
+      <p>JOJ will open between <strong>2026-04-09 00:05:00+08:00</strong> and <strong>2026-04-22 00:05:00+08:00</strong>.</p>
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const fallbackCopy = (text) => {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          document.execCommand("copy");
+          textarea.remove();
+        };
+
+        document.querySelectorAll("pre").forEach((pre) => {
+          const code = pre.querySelector("code");
+          if (!code) return;
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "copy-button";
+          button.textContent = "Copy";
+
+          button.addEventListener("click", async () => {
+            const text = code.innerText;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                fallbackCopy(text);
+              }
+              const oldText = button.textContent;
+              button.textContent = "Copied";
+              window.setTimeout(() => {
+                button.textContent = oldText;
+              }, 1200);
+            } catch (error) {
+              fallbackCopy(text);
+              const oldText = button.textContent;
+              button.textContent = "Copied";
+              window.setTimeout(() => {
+                button.textContent = oldText;
+              }, 1200);
+            }
+          });
+
+          pre.appendChild(button);
+        });
+      });
+    </script>
+  </body>
+</html>
